@@ -15,3 +15,12 @@ class LimpadorDados:
         removidas = antes - len(self.dados)
         logger.info("Duplicatas removidas: %d", removidas)
         return self
+
+    def remover_codigos_invalidos(self):
+        antes = len(self.dados)
+        self.dados = self.dados[
+            (self.dados["HighBP"] != 9) & (self.dados["Age"] != 99)
+        ]
+        removidas = antes - len(self.dados)
+        logger.info("Linhas com códigos inválidos removidas: %d", removidas)
+        return self
