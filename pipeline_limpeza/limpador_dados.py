@@ -24,3 +24,9 @@ class LimpadorDados:
         removidas = antes - len(self.dados)
         logger.info("Linhas com códigos inválidos removidas: %d", removidas)
         return self
+
+    def anular_bmi_fora_do_intervalo(self):
+        invalidos = (self.dados["BMI"] < 0) | (self.dados["BMI"] > 98)
+        self.dados["BMI"] = self.dados["BMI"].mask(invalidos)
+        logger.info("Valores de BMI anulados: %d", invalidos.sum())
+        return self
