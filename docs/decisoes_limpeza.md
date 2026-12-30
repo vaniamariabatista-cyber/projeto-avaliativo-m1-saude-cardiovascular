@@ -25,3 +25,11 @@ Este documento registra cada problema encontrado na base, a ação escolhida, a 
 - **Justificativa:** se a mesma linha ficasse no treino e também no teste, o teste não seria independente do treino, pois já conteria um registro conhecido. Além disso, uma pessoa contada duas vezes influencia a média e a mediana de forma incorreta. Mantive as 22.806 linhas com IDs diferentes porque provavelmente são pessoas diferentes, como o enunciado alerta.
 - **Impacto:** a base passou de 254.880 para 253.680 linhas, uma redução de cerca de 0,47%. A taxa do alvo nas cópias era de 10,5%, um pouco acima dos 9,4% da base toda, então a diferença é pequena e a remoção não distorce a variável alvo de forma relevante.
 - **Alternativa considerada:** manter todas as cópias, o que tornaria o teste não independente do treino e poderia distorcer a média e a mediana, comprometendo o resultado. Outra opção era remover também as 22.806 linhas com respostas iguais e IDs diferentes, mas como elas têm IDs diferentes, provavelmente são pessoas diferentes, e removê-las descartaria respostas legítimas.
+
+## 4. Valores ausentes em `BMI`, `MentHlth` e `PhysHlth`
+
+- **Problema:** depois da limpeza, há 5.670 ausentes em `BMI` (2,24%), 795 em `MentHlth` (0,31%) e 2.191 em `PhysHlth` (0,87%).
+- **Ação:** preencher com a mediana calculada só no treino, depois da divisão: 27 em `BMI` e 0 em `MentHlth` e `PhysHlth`. Os mesmos valores são usados no teste.
+- **Justificativa:** A mediana foi calculada só no treino para evitar que o teste influenciasse a preparação dos dados (vazamento de dados), o que tornaria o resultado menos confiável.
+- **Impacto:** nenhuma linha é perdida e não sobram ausentes no treino nem no teste.
+- **Alternativa considerada:** remover as linhas com ausentes, o que descartaria as outras respostas dessas pessoas.
